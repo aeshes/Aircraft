@@ -1,17 +1,25 @@
+#include <iostream>
+
 #include "Game.h"
 #include "Constants.h"
 
 Game::Game()
 	: window(sf::VideoMode(640, 480), "Aircraft"), 
-	player(),
+	texture{},
+	player{},
 	isMovingUp(false), 
 	isMovingDown(false), 
 	isMovingLeft(false),
 	isMovingRight(false)
 {
-	player.setRadius(40.f);
+	if (!texture.loadFromFile("Media/Textures/Eagle.png"))
+	{
+		std::cout << "Error while loading Eagle.png" << std::endl;
+		return;
+	}
+
+	player.setTexture(texture);
 	player.setPosition(100.f, 100.f);
-	player.setFillColor(sf::Color::Cyan);
 }
 
 void Game::run()

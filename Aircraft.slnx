@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="Aircraft.vcxproj" />
+  <Project Path="Aircraft.vcxproj" Id="fec79105-5a67-455c-bf8e-9a9e27e83272" />
 </Solution>

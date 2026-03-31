@@ -17,7 +17,8 @@ private:
 
 private:
 	sf::RenderWindow window;
-	sf::CircleShape player;
+	sf::Texture texture;
+	sf::Sprite player;
 
 	bool isMovingUp;
 	bool isMovingDown;
