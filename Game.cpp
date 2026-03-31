@@ -1,7 +1,13 @@
 #include "Game.h"
+#include "Constants.h"
 
 Game::Game()
-	: window(sf::VideoMode(640, 480), "Aircraft"), player()
+	: window(sf::VideoMode(640, 480), "Aircraft"), 
+	player(),
+	isMovingUp(false), 
+	isMovingDown(false), 
+	isMovingLeft(false),
+	isMovingRight(false)
 {
 	player.setRadius(40.f);
 	player.setPosition(100.f, 100.f);
@@ -10,10 +16,12 @@ Game::Game()
 
 void Game::run()
 {
+	sf::Clock clock;
 	while (window.isOpen())
 	{
+		sf::Time deltaTime = clock.restart();
 		processEvents();
-		update();
+		update(deltaTime);
 		render();
 	}
 }
@@ -23,14 +31,35 @@ void Game::processEvents()
 	sf::Event event;
 	while (window.pollEvent(event))
 	{
-		if (event.type == sf::Event::Closed)
+		switch (event.type)
+		{
+		case sf::Event::KeyPressed:
+			handlePlayerInput(event.key.code, true);
+			break;
+		case sf::Event::KeyReleased:
+			handlePlayerInput(event.key.code, false);
+			break;
+		case sf::Event::Closed:
 			window.close();
+			break;
+		}
 	}
 }
 
-void Game::update()
+void Game::update(sf::Time deltaTime)
 {
+	sf::Vector2f movement(0.f, 0.f);
 
+	if (isMovingUp)
+		movement.y -= PLAYER_SPEED;
+	if (isMovingDown)
+		movement.y += PLAYER_SPEED;
+	if (isMovingLeft)
+		movement.x -= PLAYER_SPEED;
+	if (isMovingRight)
+		movement.x += PLAYER_SPEED;
+
+	player.move(movement * deltaTime.asSeconds());
 }
 
 void Game::render()
@@ -38,4 +67,16 @@ void Game::render()
 	window.clear();
 	window.draw(player);
 	window.display();
+}
+
+void Game::handlePlayerInput(sf::Keyboard::Key key, bool isPressed)
+{
+	if (key == sf::Keyboard::W)
+		isMovingUp = isPressed;
+	else if (key == sf::Keyboard::S)
+		isMovingDown = isPressed;
+	else if (key == sf::Keyboard::A)
+		isMovingLeft = isPressed;
+	else if (key == sf::Keyboard::D)
+		isMovingRight = isPressed;
 }

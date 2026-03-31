@@ -10,10 +10,17 @@ public:
 
 private:
 	void processEvents();
-	void update();
+	void update(sf::Time deltaTime);
 	void render();
+
+	void handlePlayerInput(sf::Keyboard::Key key, bool isPressed);
 
 private:
 	sf::RenderWindow window;
 	sf::CircleShape player;
+
+	bool isMovingUp;
+	bool isMovingDown;
+	bool isMovingLeft;
+	bool isMovingRight;
 };
