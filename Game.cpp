@@ -17,11 +17,17 @@ Game::Game()
 void Game::run()
 {
 	sf::Clock clock;
+	sf::Time timeSinceLastUpdate = sf::Time::Zero;
 	while (window.isOpen())
 	{
-		sf::Time deltaTime = clock.restart();
 		processEvents();
-		update(deltaTime);
+		timeSinceLastUpdate += clock.restart();
+		while (timeSinceLastUpdate > TIME_PER_FRAME)
+		{
+			timeSinceLastUpdate -= TIME_PER_FRAME;
+			processEvents();
+			update(TIME_PER_FRAME);
+		}
 		render();
 	}
 }
